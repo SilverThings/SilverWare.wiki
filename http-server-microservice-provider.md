@@ -3,7 +3,7 @@ This provider allows deploying a servlet into a servlet container and exposing m
 
 Http server microservice provider contains the following set of configuration properties:
 * **silverware.http.address** - property with the hostname/IP address where the server is accessed, default value=**localhost**
-* **silverware.https.port** - property with the HTTP port number on which the server listens, default value=**8080**
+* **silverware.http.port** - property with the HTTP port number on which the server listens, default value=**8080**
 
 ## Exposing microservices via REST
 A microservice in SilverWare can be exposed via REST using **JAX-RS 2.0** annotations. SilverWare scans all microservices annotated by JAX-RS annotations and adds each one as a web resource to [RESTEasy](http://resteasy.jboss.org/) deployment in Undertow. When a microservice web resource instance is created, SilverWare looks the microservice up in all providers and then returns the correct microservice instance based on the microservice metadata. This allows injecting microservice web resources into other microservices via CDI.
