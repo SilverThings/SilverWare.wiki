@@ -20,7 +20,12 @@ Right now, the following microservice providers are available in SilverWare:
 * REST Client Microservice Provider
 * Vert.x Microservice Provider
 
+## Examples
+You can find various examples how to use SilverWare in [SilverWare-Demos](https://github.com/SilverThings/SilverWare-Demos) repository.
+It contains both complex demos and simple quickstarts for different microservice providers.
+
 ## Contributions
-Any contribution to SilverWare project is welcome, whether it is enhancement or a bug fix. [Create a new issue](https://github.com/SilverThings/SilverWare/issues/new) to discuss your suggestions with other developers.
+Any contribution to SilverWare project is welcome, whether it is enhancement or a bug fix. 
+[Create a new issue](https://github.com/SilverThings/SilverWare/issues/new) to discuss your suggestions with other developers.
 
 Before making any changes to the source code, please read [How To Contribute](https://github.com/SilverThings/SilverWare/wiki/How-To-Contribute) guide.
