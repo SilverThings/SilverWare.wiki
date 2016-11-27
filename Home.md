@@ -16,7 +16,7 @@ Right now, the following microservice providers are available in SilverWare:
 * Drools Microservice Provider
 * HTTP Invoker Microservice Provider
 * [HTTP Server Microservice Provider](https://github.com/SilverThings/SilverWare/wiki/http-server-microservice-provider)
-* Hystrix Microservice Provider
+* [Hystrix Microservice Provider](https://github.com/SilverThings/SilverWare/wiki/Hystrix-Microservice-Provider)
 * Monitoring Microservice Provider
 * REST Client Microservice Provider
 * Vert.x Microservice Provider
