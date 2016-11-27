@@ -11,7 +11,7 @@ This ensures that there are no unnecessary third party libraries and so the resu
 Right now, the following microservice providers are available in SilverWare:
 * ActiveMQ Microservice Provider
 * Camel Microservice Provider
-* CDI Microservice Provider
+* [CDI Microservice Provider](https://github.com/SilverThings/SilverWare/wiki/CDI-Microservice-Provider)
 * Cluster Microservice Provider
 * Drools Microservice Provider
 * HTTP Invoker Microservice Provider
