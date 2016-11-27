@@ -24,7 +24,7 @@ There are two different types of annotations which can be used to configure Hyst
 Both of them can be used to configure Hystrix per microservice method using [configuration interface](#configuration-interface).
 Moreover, high-level annotations can also be used directly on an injection point and configure Hystrix the same way for all methods of the injected microservice.
 
-The presence of any of these annotations will automatically activate Hystrix and wrap all microservice calls in Hystrix commands.
+The presence of any of these annotations (except for [CacheKey](#cachekey)) will automatically activate Hystrix and wrap all microservice calls in Hystrix commands.
 Otherwise, all method calls will be handled as usual even though Hystrix Microservice Provider dependency is added to a project.
 
 ### High-level
