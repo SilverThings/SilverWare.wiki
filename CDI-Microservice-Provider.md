@@ -10,7 +10,7 @@ It allows developers to use CDI in their applications and uses [Weld SE](http://
     1. [Microservice proxy](#microservice-proxy)
     1. [Look-up strategy](#look-up-strategy)
         1. [First-found](#first-found)
-        1. [Random-robin](#random-robim)
+        1. [Random-robin](#random-robin)
         1. [Round-robin](#round-robin)
     1. [Method handler](#method-handler)
 
