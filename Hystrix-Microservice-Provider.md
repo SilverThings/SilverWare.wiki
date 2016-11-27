@@ -285,5 +285,5 @@ It can be configured to consume Hystrix event metrics stream produced by Hystrix
 
 ## Dependencies
 Hystrix Microservice Provider depends on the following providers:
-* CDI Microservice Provider
+* [CDI Microservice Provider](https://github.com/SilverThings/SilverWare/wiki/CDI-Microservice-Provider)
 * [HTTP Server Microservice Provider](https://github.com/SilverThings/SilverWare/wiki/HTTP-Server-Microservice-Provider)
