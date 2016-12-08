@@ -87,6 +87,8 @@ This is the next method handler which should be executed after yours.
 You can do basically anything in this method but you should eventually call the same method on the next method handler.
 * Implement `getProxyBean` method and return the proxy bean from the next method handler.
 You can use this proxy bean to get any additional information about the microservice being called.
+* Implement `getInjectionPoint` method and return the injection point from the next method handler.
+You can use this injection point to get any additional information about the field where the microservice is injected.
 
 ```java
 @Priority(42)
@@ -107,6 +109,11 @@ public class MyMethodHandler extends MicroserviceMethodHandler {
     @Override
     public MicroserviceProxyBean getProxyBean() {
         return methodHandler.getProxyBean();
+    }
+
+    @Override
+    public InjectionPoint getInjectionPoint() {
+        return methodHandler.getInjectionPoint();
     }
 }
 ```
