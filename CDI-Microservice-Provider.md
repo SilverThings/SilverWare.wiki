@@ -48,13 +48,11 @@ Although it is not completely necessary to know these things if you just want to
 You may also find this information useful if you want to alter the default behavior.
 
 ### Microservice CDI Extension
-SilverWare implements its own [CDI extension](http://docs.jboss.org/weld/reference/latest/en-US/html/extend.html) which takes care of all beans with _microservice scope_.
-This scope is automatically assigned to every bean with _@Microservice_ annotation.
+SilverWare implements its own [CDI extension](http://docs.jboss.org/weld/reference/latest/en-US/html/extend.html) which takes care of all _@MicroserviceScoped_ beans.
+This scope is automatically assigned to every bean with _@Microservice_ annotation and means that such a bean can be discovered both locally and from other instances of SilverWare in clustered setup.
 
-All such beans are scanned by this extension and for every injection point with _@MicroserviceReference_ qualifier a new proxy instance is created.
-This proxy is then added to the CDI container as a new bean.
-Both the injection point and the proxy bean are annotated with _@MicroserviceProxy_ qualifier which uniquely identifies the injection point.
-This ensures that CDI container will always be able to match an injection point with a proxy even if a single microservice is injected to various fields.
+All microservice beans are scanned by this extension and a new proxy bean is created for every injection point that has unique qualifiers and contains _@MicroserviceReference_ qualifier as well.
+This proxy bean is then added to the CDI container as a new bean and takes care of creating a unique proxy for each injection point where a microservice is injected.
 
 ### Microservice proxy
 As mentioned earlier, microservice proxies are what get injected into all injection points with _@MicroserviceReference_ qualifier instead of the actual microservice bean.
