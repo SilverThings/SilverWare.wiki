@@ -111,15 +111,17 @@ These exceptions will be completely ignored by Hystrix fault tolerance mechanism
 ```
 
 #### ThreadPool
-_@ThreadPool_ annotation specifies the name of a thread pool used to execute service calls.
-If not present, the name of the called microservice is used as a thread pool name.
-Thread pools are managed by Hystrix.
-It is not recommended to use the same thread pool for different services since problems with one service can then negatively influence the other ones.
+_@ThreadPool_ annotation sets the name and the size of a thread pool used for the execution of service calls.
+If the name is not set, the name of the called microservice is used.
+The default number of threads in a thread pool is `10`.
+
+These thread pools are managed by Hystrix and are used with the default values even if this annotation is not present.
+It is not recommended to use the same thread pool for different services since problems with one service can then negatively influence the other ones (see Bulkheads stability pattern in the book _Release It!_ by Michael T. Nygard).
 
 ```java
 ...
     @Inject
-    @ThreadPool("failingThreadPool42")
+    @ThreadPool(name = "myThreadPool", size = 42)
     @MicroserviceReference
     private FailingMicroservice failingMicroservice;
 ...
