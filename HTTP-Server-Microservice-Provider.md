@@ -4,10 +4,11 @@ This provider allows deploying a servlet into a servlet container and exposing m
 1. [Configuration] (#configuration)
 1. [Exposing microservices via REST] (#exposing-microservices-via-rest)
    1. [Securing REST microservices] (#securing-rest-microservices)
+1. [Usage] (#usage)
 
 ## Configuration
 HTTP Server Microservice Provider contains the following set of configuration properties:
-* **silverware.http.address** - property with the hostname/IP address where the server is accessed, default value=**localhost**
+* **silverware.http.address** - property with the hostname/IP address where the server is accessed, default value=**0.0.0.0**
 * **silverware.http.port** - property with the HTTP port number on which the server listens, default value=**8080**
 
 ## Exposing microservices via REST
