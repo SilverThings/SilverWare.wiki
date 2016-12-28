@@ -17,5 +17,5 @@ To configure REST in SilverWare, the following set of properties is defined:
 * **silverware.http.rest.context.path** - the context path where microservice web resources are exposed, default value=**silverware**
 * **silverware.http.rest.servlet.mapping.prefix** - configure the resteasy.servlet.mapping.prefix property in RESTEasy, default value=**rest**
 
-## Securing REST microservices
+### Securing REST microservices
 
