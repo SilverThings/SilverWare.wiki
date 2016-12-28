@@ -2,6 +2,8 @@ This provider allows deploying a servlet into a servlet container and exposing m
 
 ## Content
 1. [Configuration] (#configuration)
+1. [Exposing microservices via REST] (#Exposing microservices via REST)
+1. [Securing REST microservices] (#Securing REST microservices)
 
 ## Configuration
 HTTP Server Microservice Provider contains the following set of configuration properties:
@@ -14,3 +16,6 @@ A microservice in SilverWare can be exposed via REST using **JAX-RS 2.0** annota
 To configure REST in SilverWare, the following set of properties is defined:
 * **silverware.http.rest.context.path** - the context path where microservice web resources are exposed, default value=**silverware**
 * **silverware.http.rest.servlet.mapping.prefix** - configure the resteasy.servlet.mapping.prefix property in RESTEasy, default value=**rest**
+
+## Securing REST microservices
+
