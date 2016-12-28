@@ -11,7 +11,7 @@ HTTP Server Microservice Provider contains the following set of configuration pr
 * **silverware.http.port** - property with the HTTP port number on which the server listens, default value=**8080**
 
 ## Exposing microservices via REST
-A microservice in SilverWare can be exposed via REST using **JAX-RS 2.0** annotations. SilverWare scans all microservices annotated by JAX-RS annotations and adds each one as a web resource to [RESTEasy](http://resteasy.jboss.org/) deployment in Undertow. When a microservice web resource instance is created, SilverWare looks the microservice up in all providers and then returns the correct microservice instance based on the microservice metadata. This allows injecting microservice web resources into other microservices via CDI.
+A microservice in SilverWare can be exposed via REST using **JAX-RS 2.0** annotations. SilverWare scans all microservices annotated by JAX-RS annotations and adds each one as a web resource to [RESTEasy](http://resteasy.jboss.org/) deployment in Undertow. When a REST microservice instance is created, SilverWare looks up the microservice in all providers and then returns the correct microservice instance that has all other microservices injected via CDI. The injection of other microservices into the REST microservice instance is provided by [CDI Microservice Provider](https://github.com/SilverThings/SilverWare/wiki/CDI-Microservice-Provider).
 
 To configure REST in SilverWare, the following set of properties is defined:
 * **silverware.http.rest.context.path** - the context path where microservice web resources are exposed, default value=**silverware**
@@ -30,6 +30,39 @@ If a user wants to use custom keystore/truststore, they must provide both **keys
 
 The keystore and truststore properties can contain:
 * absolute path of the keystore/truststore on a filesystem e.g. /etc/ssl/my_keystore.keystore
-* specific path on classpath e.g. silverware-server.keystore (the file is put in the root of the classpath)
+* specific path on classpath e.g. silverware-server.keystore (the file is located in the root of the classpath)
 
 When the SSL property is enabled, HTTP requests to the REST microservices are redirected to HTTPS.
+
+## Usage
+The following microservice `MyRestService` is a REST microservice that has `MicroserviceA` microservice injected via CDI.
+
+```java
+   @Path("helloservice")
+   @Microservice
+   public class MyRestService {
+      @Inject
+      @MicroserviceReference
+      private MicroserviceA msA;
+
+      @GET
+      @Produces(MediaType.TEXT_PLAIN)
+      @Path("hello")
+      public Response sayHello() {
+         log.info("Redirecting to " + MicroserviceA.class.getName());
+         return Response.ok(this.msA.hello()).build();
+      }
+   }
+```
+
+The injected `MicroserviceA` microservice:
+```java
+   @Microservice
+   public class MicroserviceA {
+      public String hello() {
+         return "Hello from " + this.getClass().getName();
+      }
+   }
+```
+
+With default configuration, we can access the `MyRestService` microservice on url `0.0.0.0:8080/silverware/rest/helloservice/hello`.
