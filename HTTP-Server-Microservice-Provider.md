@@ -31,3 +31,5 @@ If a user wants to use custom keystore/truststore, they must provide both **keys
 The keystore and truststore properties can contain:
 * absolute path of the keystore/truststore on a filesystem e.g. /etc/ssl/my_keystore.keystore
 * specific path on classpath e.g. silverware-server.keystore (the file is put in the root of the classpath)
+
+When the SSL property is enabled, HTTP requests to the REST microservices are redirected to HTTPS.
