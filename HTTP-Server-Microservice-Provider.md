@@ -3,6 +3,7 @@ This provider allows deploying a servlet into a servlet container and exposing m
 ## Content
 1. [Configuration] (#configuration)
 1. [Exposing microservices via REST] (#exposing-microservices-via-rest)
+   1. [JAXB and JSON support] (jaxb-and-json-support)
    1. [Securing REST microservices] (#securing-microservices)
 1. [Usage] (#usage)
 
