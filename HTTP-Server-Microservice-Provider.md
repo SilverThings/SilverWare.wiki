@@ -17,7 +17,7 @@ To configure REST in SilverWare, the following set of properties is defined:
 * **silverware.http.rest.context.path** - the context path where microservice web resources are exposed, default value=**silverware**
 * **silverware.http.rest.servlet.mapping.prefix** - configure the resteasy.servlet.mapping.prefix property in RESTEasy, default value=**rest**
 
-### Securing REST microservices
+### Securing microservices
 A REST microservice can be secured using SSL. To configure SSL properly, the following set of properties is provided:
 * **silverware.http.server.ssl.enabled** - main property enabling/disabling SSL in SilverWare, default value=**false**
 * **silverware.https.port** - property with the HTTPS port number on which the server listens, default value=**10443**
@@ -26,7 +26,7 @@ A REST microservice can be secured using SSL. To configure SSL properly, the fol
 * **silverware.http.server.truststore** - truststore used in SSL context, default value=**silverware-server.truststore**
 * **silverware.http.server.truststore.password** - password to the server truststore file, default value=**silverware**
 
-If a user wants to use custom keystore/truststore, they must provide both **keystore** and **trustore**, otherwise default SSL configuration will be used.
+If a user wants to use custom keystore/truststore, they must provide both **keystore** and **truststore**, otherwise default SSL configuration will be used.
 
 The keystore and truststore properties can contain:
 * absolute path of the keystore/truststore on a filesystem e.g. /etc/ssl/my_keystore.keystore
