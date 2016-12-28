@@ -3,7 +3,7 @@ This provider allows deploying a servlet into a servlet container and exposing m
 ## Content
 1. [Configuration] (#configuration)
 1. [Exposing microservices via REST] (#exposing-microservices-via-rest)
-1. [Securing REST microservices] (#securing-rest-microservices)
+   1. [Securing REST microservices] (#securing-rest-microservices)
 
 ## Configuration
 HTTP Server Microservice Provider contains the following set of configuration properties:
