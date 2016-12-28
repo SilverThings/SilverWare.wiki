@@ -1,5 +1,9 @@
 This provider allows deploying a servlet into a servlet container and exposing microservices via REST. In addition, REST endpoints can be secured via SSL. The underlying web server is represented by [Undertow](http://undertow.io/), a flexible, performant and fully embeddable web server based on NIO.
 
+## Content
+1. [Configuration] (#configuration)
+
+## Configuration
 HTTP Server Microservice Provider contains the following set of configuration properties:
 * **silverware.http.address** - property with the hostname/IP address where the server is accessed, default value=**localhost**
 * **silverware.http.port** - property with the HTTP port number on which the server listens, default value=**8080**
