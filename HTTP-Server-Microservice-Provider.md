@@ -18,6 +18,11 @@ To configure REST in SilverWare, the following set of properties is defined:
 * **silverware.http.rest.context.path** - the context path where microservice web resources are exposed, default value=**silverware**
 * **silverware.http.rest.servlet.mapping.prefix** - configure the resteasy.servlet.mapping.prefix property in RESTEasy, default value=**rest**
 
+### JAXB and JSON support
+Currently, HTTP Microservice Provider uses the following features in RESTEasy
+* **JAXB** - [JAXB Provider](https://docs.jboss.org/resteasy/docs/3.0.19.Final/userguide/html/Built_in_JAXB_providers.html)
+* **JSON** - [Jackson 2 Provider](https://docs.jboss.org/resteasy/docs/3.0.19.Final/userguide/html/json.html#d4e1090)
+
 ### Securing microservices
 A REST microservice can be secured using SSL. To configure SSL properly, the following set of properties is provided:
 * **silverware.http.server.ssl.enabled** - main property enabling/disabling SSL in SilverWare, default value=**false**
