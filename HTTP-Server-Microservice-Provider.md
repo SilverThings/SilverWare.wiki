@@ -56,7 +56,7 @@ The following microservice `MyRestService` is a REST microservice that has `Micr
       @Produces(MediaType.TEXT_PLAIN)
       @Path("hello")
       public Response sayHello() {
-         log.info("Redirecting to " + MicroserviceA.class.getName());
+         System.out.println("Redirecting to " + MicroserviceA.class.getName());
          return Response.ok(this.msA.hello()).build();
       }
    }
