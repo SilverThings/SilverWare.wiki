@@ -1,0 +1,1 @@
+Provides a wrapper for calling an arbitrary REST service that is deployed anywhere.
