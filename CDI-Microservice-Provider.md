@@ -9,7 +9,7 @@ It allows developers to use CDI in their applications and uses [Weld SE](http://
     1. [Microservice CDI Extension](#microservice-cdi-extension)
     1. [Microservice proxy](#microservice-proxy)
     1. [Look-up strategy](#look-up-strategy)
-        1. [First-found](#first-found)
+        1. [First-found-local](#first-found-local)
         1. [Random-robin](#random-robin)
         1. [Round-robin](#round-robin)
     1. [Method handler](#method-handler)
@@ -61,13 +61,21 @@ This allows SilverWare to look up a microservice dynamically at the time it is r
 When a microservice method is called on this proxy, it will first go through a chain of [method handlers](#method-handler) where the last one will try to [look up](#look-up-strategy) an instance of this service and then invoke the method on it.
 
 ### Look-up strategy
-Microservice proxies can use various strategies to look up microservices.
-
-#### First-found
-
-#### Random-robin
-
-#### Round-robin
+Microservice proxies can use various strategies to look up microservices. It is possible to adjust lookup strategy for injection point by specifying  _@InvocationPolicy_.
+```java
+...
+   @Inject
+   @MicroserviceReference
+   @InvocationPolicy(lookupStrategy = RoundRobinLookupStrategy.class)
+   private MyService myService;
+...
+```
+#### First-Found-Local
+**FirstFoundLocalLookupStrategy** is the fastest strategy with a minimal footprint which can look up only local microservices and always returns the frst found microservice. This implementation is used by default.
+#### Round-Robin
+**RoundRobinLookupStrategy** looks up the microservices from both remote and local `ProvidingSilverService` instances and in case multiple microservices are matching the query, it chooses the microservices in a cyclic order
+#### Random-Robin
+**RandomRobinLookupStrategy** is similar to **RoundRobinLookupStrategy**, but when the query returns multiple microservices,the result is picked randomly.
 
 ### Method handler
 SilverWare provides a way to alter microservice method calls.
