@@ -1,4 +1,4 @@
-# ![](http://www.silverware.io/images/sw-logo.png) SilverWare
+# SilverWare
 
 [SilverWare](http://www.silverware.io/) is a minimalistic, modularized, highly configurable, and easy-to-use microservices platform.
 It builds on the existing technologies such as Apache Camel, CDI (Weld), Drools, Hystrix, JGroups, JMS, REST, Vert.x, and others.
