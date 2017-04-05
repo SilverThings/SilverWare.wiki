@@ -37,6 +37,8 @@ Such microservices can then be injected into others using _@MicroserviceReferenc
     private MyService myService;
 ...
 ```
+Do not forget to put an empty `beans.xml` file to `META-INF` folder in your project resources to active CDI in your project.
+Otherwise, your microservices will not be discovered by SilverWare.
 
 You can use any CDI mechanisms when working with your microservices — alternatives, qualifiers, specializations, etc.
 
