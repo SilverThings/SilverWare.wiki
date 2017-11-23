@@ -1,11 +1,11 @@
 This provider allows deploying a servlet into a servlet container and exposing microservices via REST. In addition, REST endpoints can be secured via SSL. The underlying web server is represented by [Undertow](http://undertow.io/), a flexible, performant and fully embeddable web server based on NIO.
 
 ## Content
-1. [Configuration] (#configuration)
-1. [Exposing microservices via REST] (#exposing-microservices-via-rest)
-   1. [JAXB and JSON support] (#jaxb-and-json-support)
-   1. [Securing REST microservices] (#securing-microservices)
-1. [Usage] (#usage)
+1. [Configuration](#configuration)
+1. [Exposing microservices via REST](#exposing-microservices-via-rest)
+   1. [JAXB and JSON support](#jaxb-and-json-support)
+   1. [Securing REST microservices](#securing-microservices)
+1. [Usage](#usage)
 
 ## Configuration
 HTTP Server Microservice Provider contains the following set of configuration properties:
